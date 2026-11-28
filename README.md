@@ -1,5 +1,6 @@
 # A Two-Round Counterexample to a Minimax Probability Comparison
 
+[![Lean · two-round counterexample](https://github.com/DannyExperiments/two-round-minimax-counterexample/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/DannyExperiments/two-round-minimax-counterexample/actions/workflows/lean.yml)
 [![Repository verification](https://github.com/DannyExperiments/two-round-minimax-counterexample/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/DannyExperiments/two-round-minimax-counterexample/actions/workflows/verify.yml) · [![Replay verification](https://github.com/DannyExperiments/two-round-minimax-counterexample/actions/workflows/replay.yml/badge.svg?branch=main)](https://github.com/DannyExperiments/two-round-minimax-counterexample/actions/workflows/replay.yml) · [![PDF build](https://github.com/DannyExperiments/two-round-minimax-counterexample/actions/workflows/pdf.yml/badge.svg?branch=main)](https://github.com/DannyExperiments/two-round-minimax-counterexample/actions/workflows/pdf.yml)
 [![DOI](visualization/version-doi.svg)](https://doi.org/10.5281/zenodo.24624848)
 
@@ -24,3 +25,7 @@ Bob wins each initial Alice branch if one of his two column pairs contains a win
 The independent standard-library replay evaluates all 8,704 terminal labelings across the three games by four-ply minimax, then checks the probability polynomials, rational counterexample, crossing transformation and the signs of the exact rational root bracket. [Replay instructions](REPRODUCIBILITY.md) · [Math audit](audits/public_safe_reports/MATHEMATICAL_AUDIT.md) · [Literature audit](audits/public_safe_reports/LITERATURE_AUDIT.md)
 
 The upper comparison is false as a universal claim. The lower comparison for arbitrary round count, critical threshold order and critical limits remain outside this result.
+
+## Lean verification
+
+At two rounds and p = 1/1000, the count game gives Bob a strictly larger win probability than the game retaining Bob’s word. The kernel evaluates all four moves and sums the Bernoulli mass over each distinct terminal labeling. The independent check gave a probability difference of 959193585509605198936011999 / 1000¹². The full crossing interval and arbitrary-round lower comparison are outside this certificate. [Lean source and replay](formalization/README.md)
