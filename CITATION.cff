@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Please cite the archived version of this work."
+type: software
+title: "A Two-Round Counterexample to a Minimax Probability Comparison"
+authors:
+  - name: "DannyExperiments"
+version: "1.0.0"
+repository-code: "https://github.com/DannyExperiments/two-round-minimax-counterexample"
+doi: "10.5281/zenodo.24624848"
+keywords:
+  - "minimax games"
+  - "Bernoulli outcomes"
+  - "random games"
+  - "count-based games"
+  - "exact enumeration"
+  - "polynomial crossing"
+  - "Toom contours"

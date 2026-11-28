@@ -1,0 +1,21 @@
+{
+  "title": "A Two-Round Counterexample to a Minimax Probability Comparison",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "version": "1.0.0",
+  "creators": [
+    {
+      "name": "DannyExperiments"
+    }
+  ],
+  "keywords": [
+    "minimax games",
+    "Bernoulli outcomes",
+    "random games",
+    "count-based games",
+    "exact enumeration",
+    "polynomial crossing",
+    "Toom contours"
+  ],
+  "description": "In count-based minimax games, does the Bob-win probability always satisfy P⁽ᴬᵇ⁾ ≤ P⁽ᵃᵇ⁾ ≤ P⁽ᵃᴮ⁾? The asserted upper comparison fails at two rounds and p = 1/1000. At two rounds it fails exactly below the unique interior crossing p* ≈ 0.02784860524522, and the lower comparison is strict for every interior p.\n\nBob wins each initial Alice branch if one of his two column pairs contains a win in both allowed rows. In the count game, the middle column belongs to both pairs. This produces 17 successful three-cell configurations against 16 when Bob’s word is recorded. Conditioning on the shared middle row gives exact probabilities and the crossing polynomial.\n\nCardona-Tobón, Sturm and Swart prove comparisons involving the full-history game AB. Their conjecture compares the two-count game ab with aB and Ab. The candidate contributes an exact rational refutation of the upper comparison and a complete two-round analysis of both comparisons.\n\nThe independent standard-library replay evaluates all 8,704 terminal labelings across the three games by four-ply minimax, then checks the probability polynomials, rational counterexample, crossing transformation and the signs of the exact rational root bracket. The proof received an independent internal check. It has no Lean formalization or external peer-review record.\n\nThe upper comparison is false as a universal claim. The lower comparison for arbitrary round count, critical threshold order and critical limits remain outside this result.\n\nThe catalog project attributes the supplied proof to ChatGPT Astra 6.2 (OpenAI). The preserved packets contain no per-run model execution receipt. GPT-6.2 Sol (OpenAI) examined the primary literature and prepared the supporting evidence in OpenAI Codex. OpenAI Codex also assisted with the independent mathematical audit, manuscript, visual guide and replays. DannyExperiments is the organizational citation identity.\n\nThe deposit contains the paper, matching TeX, bibliography, citation metadata, checksum ledger and complete evidence ZIP."
+}

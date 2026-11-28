@@ -1,0 +1,63 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amssymb}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+\renewcommand{\bibliofont}{\normalsize}
+\DeclareMathSizes{9}{9}{8}{8}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\DeclareMathSizes{10}{10}{8}{8}
+\DeclareMathSizes{11}{11}{8}{8}
+\DeclareMathSizes{10.95}{10.95}{8}{8}
+\newtheorem{theorem}{Theorem}
+\title{A Two-Round Counterexample to a Minimax Probability Comparison}
+\author{DannyExperiments}
+\date{28 November 2026}
+\begin{document}
+\begin{abstract}
+We refute the upper half of a universal probability comparison conjectured by Cardona-Tobón, Sturm and Swart. In their two-round model, \(P_2^{ab}(1/1000)>P_2^{aB}(1/1000)\). We find the unique interior crossing and prove the other comparison at two rounds.
+\end{abstract}
+\maketitle
+
+\section{The model and the two-round reduction}
+In the games of Cardona-Tobón, Sturm and Swart \cite[\S1.1]{CSS}, Alice and Bob make \(n\) binary moves each, alternating with Alice first. A lowercase letter records only that player's number of ones and an uppercase letter records their word. Distinct terminal outcomes independently favor Bob with probability \(p\), and both players see all labels. Write \(P_n^{XY}(p)\) for the probability that Bob has a winning strategy. The conjecture asks whether \(P_n^{Ab}\le P_n^{ab}\le P_n^{aB}\) at all \(p\in[0,1]\) and \(n\ge1\).
+
+At two rounds the terminal outcomes can be arranged in a table. In \(ab,aB\) the rows are the Alice counts \(0,1,2\). Bob's first bit determines the available pair of columns for his last move. These pairs are \(\{0,1\},\{1,2\}\) in \(ab\) and \(\{00,01\},\{10,11\}\) in \(aB\). Alice's first bit determines the subsequent row options \(\{0,1\}\) or \(\{1,2\}\).
+
+For each row, define two indicators, one for each first bit of Bob; the indicator is on when the corresponding column pair contains a Bob-win cell. On a branch of Alice's first move Bob wins exactly when the two allowed rows share at least one on indicator. Bob can choose its first bit for this branch and then respond to Alice's final bit. The game is won precisely when both branches succeed. For example, in \(ab\) a single Bob-win cell in each row, at columns \(0,1,2\) respectively, suffices. The common middle cell belongs to both pairs, enabling different first bits of Bob on the two branches.
+
+\section{A rational counterexample}
+At least three Bob-win cells are necessary in \(ab\) and \(aB\). With exactly three there is one in each row. In \(ab\), the middle column is \(0,1,2\), giving respectively \(4,9,4\) winning triples. In \(aB\), all three columns must have the same first bit, giving \(2\cdot 2^3=16\) triples. Hence \(P_2^{ab}(p)\ge17p^3(1-p)^6\ge17p^3-102p^4\). The exactly-three contribution to \(P_2^{aB}(p)\) is at most \(16p^3\); the at-least-four contribution is at most \(\binom{12}{4}p^4\), by a union bound over four cells. Thus
+\[
+P_2^{ab}(p)-P_2^{aB}(p)\ge p^3(1-597p),
+\]
+positive for \(0<p<1/597\), including \(p=1/1000\). This refutes the universal upper comparison.
+
+\section{The complete comparison at two rounds}
+Put \(q=2p-p^2\), the chance a given indicator is on. Write \(s\) for the probability both indicators in a given row are on. It is \(s_0=p+(1-p)p^2\) for shared column pairs, or \(q^2\) for disjoint pairs. The chance that an independent row shares an on indicator with the middle row is a random variable \(W\) with values \(0,q,2q-s\), according as the middle row has zero, one or two on indicators. These cases have probabilities \(1-2q+s,2(q-s),s\). Both branches share the same middle row, with independent outer rows. Consequently the success probability is
+\[
+F(s)=\mathbb E(W^2)=2(q-s)q^2+s(2q-s)^2.
+\]
+For \(Ab\) the two branches have disjoint row pairs \(00,01\) and \(10,11\), so their success events are independent. Thus \(P_2^{Ab}(p)=(\mathbb E W)^2\), with \(s=s_0\) in the distribution of \(W\). The difference \(P_2^{ab}-P_2^{Ab}\) is the variance of \(W\), strictly positive on \(0<p<1\). The all-zero and all-one row events both have positive probability, yielding distinct values for \(W\).
+
+Expanding \(F(s_0)-F(q^2)\) gives \(p^3(1-p)^3R(p)\), with
+\[
+R(p)=1-38p+77p^2-69p^3+34p^4-9p^5+p^6.
+\]
+Under \(p=x/(1+x)\) the numerator \((1+x)^6R(p)\) is
+\[
+1-32x-98x^2-121x^3-76x^4-24x^5-3x^6.
+\]
+This polynomial strictly decreases on \(x>0\), starting at \(1\) and tending to minus infinity. The unique root gives exactly one crossing \(p_*\in(0,1)\), with
+\[
+0.027848605245219<p_*<0.027848605245220.
+\]
+The endpoints of this bracket have opposite signs by exact rational evaluation, reproduced by the companion replay. The upper inequality fails precisely for \(0<p<p_*\), and holds strictly for \(p_*<p<1\). Equality occurs at \(0,p_*,1\). At one round, words and counts identify the same outcomes and all versions agree.
+
+\paragraph{Scope and credit.}
+The general lower comparison for arbitrary \(n\) and asymptotic questions about critical parameters remain outside the result. The supplied proof and supplement were independently checked and prepared with OpenAI Codex. The repository records provenance and includes a second, exhaustive, arithmetic replay.
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}

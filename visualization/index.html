@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two adjacent-row tests</title>
+<style>
+body{margin:0;background:#f5f0e7;color:#17363a;font:17px/1.55 system-ui}main{max-width:720px;margin:auto;padding:1.4rem}button{font:inherit;padding:.55rem .9rem;margin:.2rem;border:1px solid #12655d;border-radius:.45rem;color:inherit;background:white}button[aria-pressed=true]{color:white;background:#12655d}table{border-collapse:collapse;margin-top:1rem}td,th{padding:.55rem;text-align:center;border:1px solid #aac1bc}td.win{background:#12655d;color:#fff}h1{font-size:clamp(1.6rem,5vw,2.6rem);line-height:1.1}
+</style>
+<main><h1>Two adjacent-row tests</h1>
+<p>Alice's first bit chooses the pair of rows. Bob must find a first bit whose available columns hit Bob-win cells in both rows.</p>
+<div><button type="button" data-branch="0" aria-pressed="true">Rows 0 and 1</button><button type="button" data-branch="1" aria-pressed="false">Rows 1 and 2</button></div>
+<div><button type="button" data-mode="ab" aria-pressed="true">ab · Bob's count</button><button type="button" data-mode="aB" aria-pressed="false">aB · Bob's word</button></div>
+<table aria-label="Bob-win cells in a sample terminal table" id="table"></table><p id="outcome" aria-live="polite"></p>
+<p>The diagonal count example has Bob wins at (0,0), (1,1), (2,2). Its middle cell can serve both initial Bob bits. In the illustrated word layout the three marks have incompatible first bits across one adjacent-row pair. The proof counts all three-mark layouts in both models.</p></main>
+<script>
+let branch=0,mode='ab';
+const table=document.querySelector('#table');
+function draw(){
+  const columns=mode==='ab'?['0','1','2']:['00','01','10','11'];
+  const marks=[0,1,2];
+  table.innerHTML='<thead><tr><th>Alice count</th>'+columns.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead>';
+  const body=table.createTBody();
+  for(let row=0;row<3;row++){
+    const tr=body.insertRow();
+    tr.insertCell().textContent=row;
+    for(let col=0;col<columns.length;col++) {
+      const cell=tr.insertCell();
+      const win=col===marks[row];
+      cell.textContent=win?'Bob':'Alice';
+      if(win&&(row===branch||row===branch+1))cell.className='win';
+    }
+  }
+  const sets=mode==='ab'?[[0,1],[1,2]]:[[0,1],[2,3]];
+  const options=sets.flatMap((set,bit)=>set.includes(marks[branch])&&set.includes(marks[branch+1])?[bit]:[]);
+  document.querySelector('#outcome').textContent=options.length?'Bob can use initial bit '+options.join(' or ')+'.':'Neither initial Bob bit works for this pair.';
+  document.querySelectorAll('[data-branch]').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.branch)===branch));
+  document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===mode));
+}
+document.querySelectorAll('[data-branch]').forEach(b=>b.onclick=()=>{branch=+b.dataset.branch;draw()});
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;draw()});
+draw();
+</script></html>
